@@ -1,62 +1,116 @@
 /*
 Theme Name: CMS II Project
 Author: Sneza M Drouin
-Description: Custom responsive WordPress portfolio theme (Cozy Bento Grid) in brown, dark green and white.
-Version: 2.0
+Description: My custom WordPress portfolio theme. Brown, dark green and cream, built around a bento grid.
+Version: 2.2
 Text Domain: cms2-project
 */
 
-/* Palette: alabaster #F5F2EB (page), white #FFFFFF (cards), cocoa #D7CCC8 (borders), evergreen #1B4332 (primary), coffee #5D4037 (accent) */
+
+/* =========================================
+   Colours
+   I set my palette once here so I can reuse
+   it everywhere with var(--name).
+   ========================================= */
+
 :root {
-    --bg: #F5F2EB;
-    --card: #ffffff;
-    --line: #D7CCC8;
-    --green: #1B4332;
+    --bg: #F5F2EB;          /* cream, inside the main card */
+    --card: #ffffff;        /* white tiles */
+    --line: #D7CCC8;        /* soft borders */
+    --green: #1B4332;       /* main colour */
     --green-dark: #12301f;
-    --brown: #5D4037;
+    --brown: #5D4037;       /* accent + page background */
     --brown-dark: #43291f;
-    --ink: #2b2420;
+    --ink: #2b2420;         /* text */
 }
 
-*, *::before, *::after { box-sizing: border-box; }
+
+/* =========================================
+   Base styles
+   ========================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
-    background: var(--bg);
+    background: var(--brown);
     color: var(--ink);
     font-family: 'DM Sans', Arial, Helvetica, sans-serif;
     line-height: 1.65;
 }
 
-h1, h2, h3 { font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
-h2 { font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 1rem; }
+h1,
+h2,
+h3 {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
 
-a { color: var(--green); text-underline-offset: 3px; }
-a:hover { color: var(--brown); }
+h1 {
+    font-size: clamp(2rem, 5vw, 3.25rem);
+}
 
-a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible, .tile--flip:focus-visible {
+h2 {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    margin-bottom: 1rem;
+}
+
+a {
+    color: var(--green);
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: var(--brown);
+}
+
+/* orange outline so keyboard users can see where they are */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.tile--flip:focus-visible {
     outline: 3px solid #a44f00;
     outline-offset: 3px;
 }
 
-img { max-width: 100%; height: auto; display: block; }
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
 
-.skip-link { position: absolute; top: -10rem; left: 1rem; padding: .75rem 1rem; background: var(--card); color: var(--ink); border: 2px solid var(--ink); z-index: 100; }
-.skip-link:focus { top: 1rem; }
+/* hidden until you press tab, then it jumps to the top */
+.skip-link {
+    position: absolute;
+    top: -10rem;
+    left: 1rem;
+    padding: .75rem 1rem;
+    background: var(--card);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 1rem;
+}
 
 
-
-
-/* brown page  ->  full-width green Header widget bar
-               ->  cream rounded card (.site-shell, opened in header.php, closed in footer.php)
-               ->  full-width green footer
-               
-very template (front page, page.php, search, 404) renders inside the card,
-so a new page added in WP Admin gets the same look with no extra code. */
-
-
-body { background: var(--brown); }
+/* =========================================
+   Page layout
+   brown background -> green header widget bar
+   -> cream card (opens in header.php, closes in footer.php)
+   -> green footer.
+   Every page sits inside the card, so new pages
+   look right without extra code.
+   ========================================= */
 
 .site-shell {
     width: min(100% - 2rem, 76rem);
@@ -65,67 +119,268 @@ body { background: var(--brown); }
     background: var(--bg);
     border-radius: 2.5rem;
 }
-.site-header { padding: 0 0 1.25rem; }
-main { padding: 0; }
-main > section + section { margin-top: 2.5rem; }
 
-/* Buttons: Bootstrap variables recoloured to the palette */
-.btn { border-radius: 2rem; font-weight: 600; }
+.site-header {
+    padding: 0 0 1.25rem;
+}
+
+main {
+    padding: 0;
+}
+
+main > section + section {
+    margin-top: 2.5rem;
+}
+
+
+/* =========================================
+   Buttons
+   Bootstrap buttons use --bs-btn variables,
+   so I just swap in my own colours.
+   ========================================= */
+
+.btn {
+    border-radius: 2rem;
+    font-weight: 600;
+}
+
 .btn-primary {
-    --bs-btn-bg: var(--green); --bs-btn-border-color: var(--green);
-    --bs-btn-hover-bg: var(--brown); --bs-btn-hover-border-color: var(--brown);
-    --bs-btn-active-bg: var(--brown-dark); --bs-btn-active-border-color: var(--brown-dark);
+    --bs-btn-bg: var(--green);
+    --bs-btn-border-color: var(--green);
+    --bs-btn-hover-bg: var(--brown);
+    --bs-btn-hover-border-color: var(--brown);
+    --bs-btn-active-bg: var(--brown-dark);
+    --bs-btn-active-border-color: var(--brown-dark);
 }
+
 .btn-outline-primary {
-    --bs-btn-color: var(--green); --bs-btn-border-color: var(--green);
-    --bs-btn-hover-bg: var(--green); --bs-btn-hover-border-color: var(--green);
-    --bs-btn-active-bg: var(--green-dark); --bs-btn-active-border-color: var(--green-dark);
+    --bs-btn-color: var(--green);
+    --bs-btn-border-color: var(--green);
+    --bs-btn-hover-bg: var(--green);
+    --bs-btn-hover-border-color: var(--green);
+    --bs-btn-active-bg: var(--green-dark);
+    --bs-btn-active-border-color: var(--green-dark);
 }
 
-/* Header + topmost "Header" widget area */
+
+/* =========================================
+   Header widget bar (very top of the page)
+   ========================================= */
+
 .header-widgets {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .25rem 1.5rem;
     padding: .35rem max(1rem, calc((100vw - 72rem) / 2));
-    background: var(--green); color: #fff;
-    font-family: 'Fira Code', monospace; font-size: .75rem;
+    background: var(--green);
+    color: #fff;
+    font-family: 'Fira Code', monospace;
+    font-size: .75rem;
 }
-.header-widgets a { color: #fff; }
-.header-widgets .widget-title { font-size: .75rem; font-weight: 500; margin: 0; }
-.header-widgets .widget, .header-widgets .widget > :last-child, .header-widgets p { margin: 0; }
 
-.header-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
-.site-title { font-size: 1.5rem; font-weight: 700; color: var(--green); text-decoration: none; }
-.site-title-dot { color: var(--brown); }
-.header-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
-.header-phone { color: var(--ink); text-decoration: none; font-size: .95rem; }
+.header-widgets a {
+    color: #fff;
+}
 
-.menu { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; }
-.menu a { display: inline-block; padding: .3rem .9rem; background: var(--card); border: 1px solid var(--line); border-radius: 2rem; color: var(--ink); font-size: .9rem; font-weight: 500; text-decoration: none; }
-.menu a:hover, .menu .current-menu-item > a { background: var(--brown); border-color: var(--brown); color: #fff; }
+.header-widgets .widget-title {
+    font-size: .75rem;
+    font-weight: 500;
+    margin: 0;
+}
 
-.social-links { display: flex; gap: .6rem; }
-.social-links a { display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; color: var(--brown); font-size: 1.2rem; transition: color .2s; }
-.social-links a:hover { color: var(--green); }
+.header-widgets .widget,
+.header-widgets .widget > :last-child,
+.header-widgets p {
+    margin: 0;
+}
 
-/* Styled search form (searchform.php) */
-.search-form { display: flex; max-width: 22rem; background: var(--card); border: 1px solid var(--line); border-radius: 2rem; overflow: hidden; }
-.search-form:focus-within { outline: 3px solid #a44f00; outline-offset: 2px; }
-.search-form input[type="search"] { flex: 1; min-width: 0; padding: .4rem 1rem; border: 0; background: transparent; font: inherit; }
-.search-form input[type="search"]:focus-visible { outline: none; }
-.search-form button { border: 0; padding: 0 1rem; background: var(--green); color: #fff; }
-.search-form button:hover { background: var(--brown); }
 
-/* Homepage section tabs: a second, smaller row of pill buttons under the main menu.
-   Active tab is green so it reads differently from the brown "current page" pill above. */
-.section-tabs { margin: -.25rem 0 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }
-.section-tabs .nav { gap: .5rem; }
-.section-tabs .nav-link { padding: .25rem .9rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--card); color: var(--ink); font-size: .85rem; font-weight: 500; }
-.section-tabs .nav-link:hover { border-color: var(--green); color: var(--green); }
-.section-tabs .nav-link.active { background: var(--green); border-color: var(--green); color: #fff; }
-.tab-pane > section > h2 { margin-top: 0; }
-.home-content { margin-top: 1rem; }
+/* =========================================
+   Header: logo, menu, phone, icons, search
+   ========================================= */
 
-/* Bento hero grid: four columns with named areas. The career tile spans all three rows. */
+.header-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+}
+
+.site-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--green);
+    text-decoration: none;
+}
+
+.site-title-dot {
+    color: var(--brown);
+}
+
+.header-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .75rem 1.25rem;
+}
+
+.header-phone {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: .95rem;
+}
+
+/* main menu links look like little pills */
+.menu {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    padding: 0;
+    margin: 0;
+}
+
+.menu a {
+    display: inline-block;
+    padding: .3rem .9rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    color: var(--ink);
+    font-size: .9rem;
+    font-weight: 500;
+    text-decoration: none;
+}
+
+/* the page you're on turns brown */
+.menu a:hover,
+.menu .current-menu-item > a {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: #fff;
+}
+
+.social-links {
+    display: flex;
+    gap: .6rem;
+}
+
+.social-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: var(--brown);
+    font-size: 1.2rem;
+    transition: color .2s;
+}
+
+.social-links a:hover {
+    color: var(--green);
+}
+
+
+/* =========================================
+   Search form (searchform.php)
+   Same pill shape as the menu so it doesn't
+   look like the default WordPress search.
+   ========================================= */
+
+.search-form {
+    display: flex;
+    max-width: 22rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    overflow: hidden;
+}
+
+.search-form:focus-within {
+    outline: 3px solid #a44f00;
+    outline-offset: 2px;
+}
+
+.search-form input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: .4rem 1rem;
+    border: 0;
+    background: transparent;
+    font: inherit;
+}
+
+.search-form input[type="search"]:focus-visible {
+    outline: none;
+}
+
+.search-form button {
+    border: 0;
+    padding: 0 1rem;
+    background: var(--green);
+    color: #fff;
+}
+
+.search-form button:hover {
+    background: var(--brown);
+}
+
+
+/* =========================================
+   Homepage tabs (Overview, Projects, etc.)
+   Active tab is green so it doesn't get mixed
+   up with the brown menu pill above it.
+   ========================================= */
+
+.section-tabs {
+    margin: -.25rem 0 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--line);
+}
+
+.section-tabs .nav {
+    gap: .5rem;
+}
+
+.section-tabs .nav-link {
+    padding: .25rem .9rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    background: var(--card);
+    color: var(--ink);
+    font-size: .85rem;
+    font-weight: 500;
+}
+
+.section-tabs .nav-link:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.section-tabs .nav-link.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+.tab-pane > section > h2 {
+    margin-top: 0;
+}
+
+.home-content {
+    margin-top: 1rem;
+}
+
+
+/* =========================================
+   Bento grid (the hero)
+   4 columns. I named each spot so I can move
+   tiles around without touching the HTML.
+   ========================================= */
+
 .bento {
     display: grid;
     gap: 1rem;
@@ -134,125 +389,418 @@ main > section + section { margin-top: 2.5rem; }
     grid-template-areas:
         "intro intro feature career"
         "intro intro feature career"
-        "stack cats side career";
-}
-.tile-intro { grid-area: intro; display: flex; flex-direction: column; justify-content: space-between; }
-.tile-intro h1 { font-weight: 400; margin-bottom: .75rem; }
-.tile-intro .lead { font-size: 1.2rem; }
-.tile-feature { grid-area: feature; display: flex; flex-direction: column; gap: .5rem; }
-.tile-career { grid-area: career; }
-.tile-stack { grid-area: stack; }
-.tile-cats { grid-area: cats; }
-.tile-side { grid-area: side; }
-
-.tile { position: relative; overflow: hidden; background: var(--card); border: 1px solid var(--line); border-radius: 1.25rem; padding: 1.25rem; }
-.tile--green { background: var(--green); border-color: var(--green); color: #fff; }
-.tile--green a { color: #fff; }
-.tile--brown { background: var(--brown); border-color: var(--brown); color: #fff; }
-.tile-label { font-family: 'Fira Code', monospace; font-size: .75rem; margin-bottom: .5rem; }
-.tile-pill { display: inline-block; margin: 0 .25rem .35rem 0; padding: .15rem .65rem; border-radius: 2rem; background: var(--brown); color: #fff; font-size: .78rem; }
-.tile--brown .tile-pill, .tile--green .tile-pill { background: rgba(255, 255, 255, .16); }
-
-.career-list { list-style: none; padding: 0; margin: 0 0 .75rem; }
-.career-list li { position: relative; padding: 0 0 .8rem .85rem; border-left: 2px solid rgba(255, 255, 255, .4); font-size: .85rem; }
-.career-list li::before { content: ""; position: absolute; left: -6px; top: .3rem; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
-
-/* Photos and placeholders inside tiles and cards */
-.tile-photo { width: 100%; flex: 1; min-height: 0; max-height: 200px; object-fit: cover; border-radius: .8rem; }
-.ph { display: flex; align-items: center; justify-content: center; min-height: 100px; flex: 1; padding: .5rem; text-align: center; border: 1px dashed #a89888; border-radius: .8rem; background: repeating-linear-gradient(45deg, #ece5da, #ece5da 8px, #e4dacd 8px, #e4dacd 16px); color: #6b5b4e; font: .75rem 'Fira Code', monospace; }
-.tile--green .ph { background: #24543f; border-color: #6f9a86; color: #cfe3d8; }
-
-/* Cat tile: CSS-only flip */
-.tile--flip { padding: 0; background: none; border: 0; overflow: visible; perspective: 900px; cursor: pointer; }
-.flip-inner { position: absolute; inset: 0; transition: transform .6s; transform-style: preserve-3d; }
-.tile--flip:hover .flip-inner, .tile--flip:focus .flip-inner { transform: rotateY(180deg); }
-.flip-face { position: absolute; inset: 0; display: flex; flex-direction: column; gap: .5rem; padding: 1rem; border-radius: 1.25rem; backface-visibility: hidden; }
-.flip-front { background: var(--card); border: 1px solid var(--line); }
-.flip-back { background: var(--brown); color: #fff; transform: rotateY(180deg); justify-content: center; }
-@media (prefers-reduced-motion: reduce) { .flip-inner { transition: none; } }
-
-/* Bootstrap cards restyled: project cards, testimonials, search results */
-.card { border: 1px solid var(--line); border-radius: 1.25rem; background: var(--card); overflow: hidden; }
-.card .ph { border-radius: 0; border: 0; border-bottom: 1px dashed #a89888; flex: none; min-height: 130px; }
-.card-title { color: var(--green); }
-.card-title a { color: inherit; text-decoration: none; }
-.card-title a:hover { color: var(--brown); text-decoration: underline; }
-.tag-badge { background: var(--brown); color: #fff; font-weight: 500; }
-.testimonial-card { border-left: 5px solid var(--brown); }
-.blockquote-footer { color: var(--brown); }
-
-/* Inner pages, search results and 404: same tile language as the homepage.
-   .page-banner is a green tile; .page-content is a white tile. */
-.page-layout { display: grid; gap: 1rem; }
-.page-banner { background: var(--green); color: #fff; border: 1px solid var(--green); border-radius: 1.25rem; padding: 1.5rem 1.75rem; margin-bottom: 1rem; }
-.page-layout .page-banner { margin-bottom: 0; }
-.page-banner h1 { margin: 0; font-weight: 500; }
-.page-banner span { color: #e8dfd6; }
-.page-banner--image { display: grid; grid-template-columns: 1.2fr 1fr; gap: 1.5rem; align-items: center; }
-.page-featured-image img { width: 100%; max-height: 280px; object-fit: cover; border-radius: .8rem; }
-.page-content > :last-child { margin-bottom: 0; }
-.page-content img { border-radius: .8rem; }
-.page-content h2 { margin-top: 1.5rem; }
-.page-content h2:first-child { margin-top: 0; }
-.no-results, .not-found { max-width: 40rem; }
-.not-found { padding-bottom: 1rem; }
-.pagination, .nav-links { display: flex; gap: .75rem; margin-top: 1.5rem; }
-
-
-
-/* Contact Form 7 overrides so the plugin form matches the theme */
-.wpcf7 form { 
-    max-width: 40rem; 
-    padding: 1.5rem; 
-    background: var(--card); 
-    border: 1px solid var(--line); 
-    border-radius: 1.25rem; 
+        "stack cats  side    career";
 }
 
-.wpcf7 label { 
-    display: block; 
-    margin-bottom: .75rem; 
-    font-weight: 500; 
+.tile-intro {
+    grid-area: intro;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-.wpcf7 select, .wpcf7 input[type="text"], .wpcf7 input[type="email"], .wpcf7 textarea {
-    width: 100%; 
-    padding: .55rem 1rem; 
-    border: 1px solid var(--line); 
-    border-radius: 2rem; 
-    background: var(--bg); 
-    font: inherit; 
+.tile-intro h1 {
+    font-weight: 400;
+    margin-bottom: .75rem;
 }
 
-.wpcf7 textarea { 
-    border-radius: 1rem; 
+.tile-intro .lead {
+    font-size: 1.2rem;
 }
 
-.wpcf7 .wpcf7-submit { 
-    padding: .6rem 1.6rem; 
-    border: 0; 
-    border-radius: 2rem; 
-    background: var(--green); 
-    color: #fff; 
-    font-weight: 700; 
-    cursor: pointer; 
+.tile-feature {
+    grid-area: feature;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
 }
 
-.wpcf7 .wpcf7-submit:hover { 
-    background: var(--brown); 
+.tile-career {
+    grid-area: career;
 }
 
-.wpcf7-not-valid-tip { 
-    color: #9b1c1c; 
-    font-size: .85rem; }
-
-.wpcf7 form .wpcf7-response-output { 
-    margin: 1rem 0 0; 
-    padding: .6rem 1rem; 
-    border-radius: .75rem; 
+.tile-stack {
+    grid-area: stack;
 }
 
-/* Contact info box: green card, same as the "featured work" tile */
+.tile-cats {
+    grid-area: cats;
+}
+
+.tile-side {
+    grid-area: side;
+}
+
+
+/* =========================================
+   Tiles (the cards in the grid)
+   ========================================= */
+
+.tile {
+    position: relative;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    padding: 1.25rem;
+}
+
+.tile--green {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+.tile--green a {
+    color: #fff;
+}
+
+.tile--brown {
+    background: var(--brown);
+    border-color: var(--brown);
+    color: #fff;
+}
+
+/* the little "// label" text on top of each tile */
+.tile-label {
+    font-family: 'Fira Code', monospace;
+    font-size: .75rem;
+    margin-bottom: .5rem;
+}
+
+.tile-pill {
+    display: inline-block;
+    margin: 0 .25rem .35rem 0;
+    padding: .15rem .65rem;
+    border-radius: 2rem;
+    background: var(--brown);
+    color: #fff;
+    font-size: .78rem;
+}
+
+.tile--brown .tile-pill,
+.tile--green .tile-pill {
+    background: rgba(255, 255, 255, .16);
+}
+
+/* career timeline: a line with dots */
+.career-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 .75rem;
+}
+
+.career-list li {
+    position: relative;
+    padding: 0 0 .8rem .85rem;
+    border-left: 2px solid rgba(255, 255, 255, .4);
+    font-size: .85rem;
+}
+
+.career-list li::before {
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: .3rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #fff;
+}
+
+
+/* =========================================
+   Photos + placeholder boxes
+   ========================================= */
+
+.tile-photo {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: .8rem;
+}
+
+/* striped box I use when an image is missing */
+.ph {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    flex: 1;
+    padding: .5rem;
+    text-align: center;
+    border: 1px dashed #a89888;
+    border-radius: .8rem;
+    background: repeating-linear-gradient(45deg, #ece5da, #ece5da 8px, #e4dacd 8px, #e4dacd 16px);
+    color: #6b5b4e;
+    font: .75rem 'Fira Code', monospace;
+}
+
+.tile--green .ph {
+    background: #24543f;
+    border-color: #6f9a86;
+    color: #cfe3d8;
+}
+
+
+/* =========================================
+   Cat flip card
+   Only CSS, no JavaScript. Hover (or tab to it)
+   and it turns around to show the names.
+   ========================================= */
+
+.tile--flip {
+    padding: 0;
+    background: none;
+    border: 0;
+    overflow: visible;
+    perspective: 900px;
+    cursor: pointer;
+}
+
+.flip-inner {
+    position: absolute;
+    inset: 0;
+    transition: transform .6s;
+    transform-style: preserve-3d;
+}
+
+.tile--flip:hover .flip-inner,
+.tile--flip:focus .flip-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+    padding: 1rem;
+    border-radius: 1.25rem;
+    backface-visibility: hidden;
+}
+
+.flip-front {
+    background: var(--card);
+    border: 1px solid var(--line);
+}
+
+.flip-back {
+    background: var(--brown);
+    color: #fff;
+    transform: rotateY(180deg);
+    justify-content: center;
+}
+
+/* Reduced motion:
+   if someone has "reduce motion" turned on in their system settings,
+   the card still flips but without the spin animation. */
+@media (prefers-reduced-motion: reduce) {
+    .flip-inner {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   Bootstrap cards (projects, testimonials,
+   search results) restyled to my colours
+   ========================================= */
+
+.card {
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+    background: var(--card);
+    overflow: hidden;
+}
+
+.card .ph {
+    border-radius: 0;
+    border: 0;
+    border-bottom: 1px dashed #a89888;
+    flex: none;
+    min-height: 130px;
+}
+
+.card-title {
+    color: var(--green);
+}
+
+.card-title a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.card-title a:hover {
+    color: var(--brown);
+    text-decoration: underline;
+}
+
+.tag-badge {
+    background: var(--brown);
+    color: #fff;
+    font-weight: 500;
+}
+
+.testimonial-card {
+    border-left: 5px solid var(--brown);
+}
+
+.blockquote-footer {
+    color: var(--brown);
+}
+
+
+/* =========================================
+   Inner pages, search and 404
+   Green banner for the title, white tile for
+   the content, same look as the homepage.
+   ========================================= */
+
+.page-layout {
+    display: grid;
+    gap: 1rem;
+}
+
+.page-banner {
+    background: var(--green);
+    color: #fff;
+    border: 1px solid var(--green);
+    border-radius: 1.25rem;
+    padding: 1.5rem 1.75rem;
+    margin-bottom: 1rem;
+}
+
+.page-layout .page-banner {
+    margin-bottom: 0;
+}
+
+.page-banner h1 {
+    margin: 0;
+    font-weight: 500;
+}
+
+.page-banner span {
+    color: #e8dfd6;
+}
+
+/* when the page has a featured image, the banner splits in two */
+.page-banner--image {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.page-featured-image img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: .8rem;
+}
+
+.page-content > :last-child {
+    margin-bottom: 0;
+}
+
+.page-content img {
+    border-radius: .8rem;
+}
+
+.page-content h2 {
+    margin-top: 1.5rem;
+}
+
+.page-content h2:first-child {
+    margin-top: 0;
+}
+
+.no-results,
+.not-found {
+    max-width: 40rem;
+}
+
+.not-found {
+    padding-bottom: 1rem;
+}
+
+.pagination,
+.nav-links {
+    display: flex;
+    gap: .75rem;
+    margin-top: 1.5rem;
+}
+
+
+/* =========================================
+   Contact Form 7 overrides
+   The plugin's default form is plain grey, so
+   I gave it my cream fields, pill shapes and
+   green button.
+   ========================================= */
+
+.wpcf7 form {
+    max-width: 40rem;
+    padding: 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 1.25rem;
+}
+
+.wpcf7 label {
+    display: block;
+    margin-bottom: .75rem;
+    font-weight: 500;
+}
+
+.wpcf7 select,
+.wpcf7 input[type="text"],
+.wpcf7 input[type="email"],
+.wpcf7 textarea {
+    width: 100%;
+    padding: .55rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 2rem;
+    background: var(--bg);
+    font: inherit;
+}
+
+.wpcf7 textarea {
+    border-radius: 1rem;
+}
+
+.wpcf7 .wpcf7-submit {
+    padding: .6rem 1.6rem;
+    border: 0;
+    border-radius: 2rem;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.wpcf7 .wpcf7-submit:hover {
+    background: var(--brown);
+}
+
+.wpcf7-not-valid-tip {
+    color: #9b1c1c;
+    font-size: .85rem;
+}
+
+.wpcf7 form .wpcf7-response-output {
+    margin: 1rem 0 0;
+    padding: .6rem 1rem;
+    border-radius: .75rem;
+}
+
+
+/* =========================================
+   Contact info box (green card next to the form)
+   ========================================= */
 
 .contact-info {
     padding: 1.5rem;
@@ -260,22 +808,28 @@ main > section + section { margin-top: 2.5rem; }
     color: #fff;
     border-radius: 1.25rem;
 }
-.contact-info .tile-label { 
-    margin-bottom: 1rem; 
+
+.contact-info .tile-label {
+    margin-bottom: 1rem;
 }
-.contact-info-line { 
-    display: flex; 
-    align-items: center; 
-    gap: .5rem; 
-    margin-bottom: .5rem; 
+
+.contact-info-line {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: .5rem;
 }
-.contact-info a:not(.btn) { 
-    color: #fff; 
+
+/* white links, but leave the button alone */
+.contact-info a:not(.btn) {
+    color: #fff;
 }
-.contact-info-actions { 
+
+.contact-info-actions {
     margin-top: 1.25rem;
 }
 
+/* a green button would disappear on the green card, so it goes white here */
 .contact-info .btn-primary {
     --bs-btn-bg: #fff;
     --bs-btn-border-color: #fff;
@@ -285,128 +839,199 @@ main > section + section { margin-top: 2.5rem; }
 }
 
 
+/* =========================================
+   Footer widget (Destination Quick Info)
+   Last tile inside the card, right above
+   the green footer.
+   ========================================= */
 
-
-/* Footer widget area (Destination Quick Info): last tile inside the card, above the footer */
-.footer-widget-area { margin-top: 1.5rem; }
-.footer-widget-area .widget { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: 1.25rem; background: var(--green); color: #fff; border-radius: 1.25rem; }
-.footer-widget-area .widget + .widget { margin-top: 1rem; }
-.footer-widget-area .widget-title { margin: 0; font-size: 1.25rem; }
-.footer-widget-area img { max-width: 90px; border-radius: .75rem; }
-.footer-widget-area p { margin: 0; }
-.footer-widget-area a { color: #fff; }
-
-/* Footer: full-width green band with three WordPress menus */
-.site-footer { 
-    background: var(--green); 
-    color: #fff; 
-    border-top: 1px solid var(--bg); 
-    font-size: .85rem; 
+.footer-widget-area {
+    margin-top: 1.5rem;
 }
 
-.footer-inner { 
-    width: min(100% - 2rem, 60rem); 
-    margin: 0 auto; 
-    padding: 1.75rem 0 1.25rem; 
+.footer-widget-area .widget {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--green);
+    color: #fff;
+    border-radius: 1.25rem;
 }
 
-.footer-columns { 
-    display: grid; 
-    gap: 2rem; 
-    grid-template-columns: repeat(3, 1fr); 
+.footer-widget-area .widget + .widget {
+    margin-top: 1rem;
 }
 
-.footer-column h2 { 
-    font-size: .95rem; 
-    font-weight: 500; 
-    margin-bottom: .6rem; 
+.footer-widget-area .widget-title {
+    margin: 0;
+    font-size: 1.25rem;
 }
 
-.footer-menu { 
-    list-style: none; 
-    padding: 0; 
-    margin: 0; 
+.footer-widget-area img {
+    width: 240px;
+    max-width: 100%;        /* so it never pokes out on phones */
+    height: 170px;
+    object-fit: cover;      /* crops instead of squishing */
+    border-radius: .75rem;
 }
 
-.footer-menu li { 
-    margin-bottom: .3rem; 
+.footer-widget-area p {
+    margin: 0;
 }
 
-.site-footer a { 
-    color: #c9d8cf; 
-    text-decoration: none; 
-}
-
-.site-footer a:hover { 
-    color: #fff; 
-    text-decoration: underline; 
-}
-
-.footer-bottom { 
-    display: flex; 
-    flex-wrap: wrap; 
-    justify-content: space-between; 
-    gap: .5rem 1.5rem; 
-    margin-top: 1.25rem; 
-    padding-top: 1rem; 
-    border-top: 1px solid rgba(255, 255, 255, .15); 
-}
-
-.footer-bottom p { 
-    margin: 0; 
-}
-
-.site-contact { 
-    display: flex; 
-    flex-wrap: wrap; 
-    gap: 1.25rem; 
+.footer-widget-area a {
+    color: #fff;
 }
 
 
+/* =========================================
+   Footer (3 menus + copyright)
+   ========================================= */
+
+.site-footer {
+    background: var(--green);
+    color: #fff;
+    border-top: 1px solid var(--bg);
+    font-size: .85rem;
+}
+
+.footer-inner {
+    width: min(100% - 2rem, 60rem);
+    margin: 0 auto;
+    padding: 1.75rem 0 1.25rem;
+}
+
+.footer-columns {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.footer-column h2 {
+    font-size: .95rem;
+    font-weight: 500;
+    margin-bottom: .6rem;
+}
+
+.footer-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-menu li {
+    margin-bottom: .3rem;
+}
+
+.site-footer a {
+    color: #c9d8cf;
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    color: #fff;
+    text-decoration: underline;
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: .5rem 1.5rem;
+    margin-top: 1.25rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.site-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
 
 
+/* =========================================
+   Responsive breakpoints
+   ========================================= */
 
-/* Breakpoint: 62rem (992px) and below, tablet.
-   Changes: the bento grid drops from 4 columns to 2 and tiles re-flow in pairs; the page banner stacks its image under the title.
-   Why: four columns would squeeze the two-column intro tile and the tall career tile below about 230px each, so text wraps badly. */
+/* Tablet: 992px (62rem) and smaller.
+   What changes: the bento grid goes from 4 columns to 2, and the page
+   banner puts the featured image under the title instead of beside it.
+   Why: at 4 columns the intro and career tiles get too skinny and the
+   text starts wrapping every couple of words. */
 @media (max-width: 62rem) {
-    .page-banner--image { grid-template-columns: 1fr; }
+    .page-banner--image {
+        grid-template-columns: 1fr;
+    }
+
     .bento {
         grid-template-columns: 1fr 1fr;
         grid-template-areas:
-            "intro intro"
+            "intro   intro"
             "feature career"
-            "stack cats"
-            "side side";
+            "stack   cats"
+            "side    side";
     }
 }
 
-/* Breakpoint: 48rem (768px) and below, large phone.
-   Changes: the header stacks vertically (menu pills wrap onto their own row) and the footer's 3 columns become 1.
-   Why: title, menu, phone, four icons and search cannot fit on one row, and three link columns would be too narrow to tap. */
+/* Large phone: 768px (48rem) and smaller.
+   What changes: the header stacks (logo, then menu, then icons and search)
+   and the 3 footer columns turn into 1.
+   Why: everything in the header can't fit on one line anymore, and three
+   footer columns would be too narrow to tap. */
 @media (max-width: 48rem) {
-    .header-bar { flex-direction: column; align-items: flex-start; }
-    .footer-columns { grid-template-columns: 1fr; gap: 1.25rem; }
+    .header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-columns {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
 }
 
-/* Breakpoint: 36rem (576px) and below, small phone.
-   Changes: the bento grid becomes a single column, the cat tile gets a fixed height, and the cream card loses its side gap and big corner radius.
-   Why: two columns would leave tiles under 170px wide; the flip tile has no content height of its own; and a 2.5rem radius plus outside margin wastes a phone's narrow width. */
+/* Small phone: 576px (36rem) and smaller.
+   What changes: the bento grid becomes one column, the cat tile gets a
+   set height, and the cream card goes edge to edge.
+   Why: two columns would make each tile under 170px wide. The flip card
+   has no height of its own because its faces are positioned absolute.
+   And the big rounded margins waste space on a small screen. */
 @media (max-width: 36rem) {
-    .site-shell { width: 100%; margin: 0; padding: 1rem; border-radius: 0 0 1.5rem 1.5rem; }
+    .site-shell {
+        width: 100%;
+        margin: 0;
+        padding: 1rem;
+        border-radius: 0 0 1.5rem 1.5rem;
+    }
+
     .bento {
         grid-template-columns: 1fr;
-        grid-template-areas: "intro" "feature" "career" "stack" "cats" "side";
+        grid-template-areas:
+            "intro"
+            "feature"
+            "career"
+            "stack"
+            "cats"
+            "side";
     }
-    .tile-cats { min-height: 220px; }
+
+    .tile-cats {
+        min-height: 220px;
+    }
 }
 
-
-
-
-/* Breakpoint: 75rem (1200px) and above, wide desktop.
-   Changes: more vertical space between the top-level sections.
-   Why: large screens need extra whitespace to keep the grid and card rows from feeling crowded. */
+/* Wide desktop: 1200px (75rem) and bigger.
+   What changes: more space between sections.
+   Why: on a big monitor the sections feel cramped together without it. */
 @media (min-width: 75rem) {
-    main > section + section { margin-top: 3rem; }
+    main > section + section {
+        margin-top: 3rem;
+    }
 }

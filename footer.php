@@ -1,34 +1,50 @@
 <?php
 /**
- * 1. Template hierarchy role: Shared bottom partial that shows the Footer widget area, closes the cream page card, prints the three footer menus and contact details, fires wp_footer() and closes the HTML.
- * 2. Why separate file: Keeps the footer identical on every template and lets the content manager control it from the admin.
- * 3. How it connects: Called by get_footer() in every template. It closes the "site-shell" card that header.php opened. Menus and the "Footer" widget area are registered in functions.php; email and hours come from the Theme Contact Info page (inc/theme-contact-info.php).
+ * footer.php
+ *
+ * 1. Role in the template hierarchy:
+ *    Not a page template. It's the bottom part every page shares:
+ *    the Footer widget, my 3 footer menus, email, hours and copyright.
+ *
+ * 2. Why it's its own file:
+ *    Same reason as the header. I write it once and every page uses it.
+ *
+ * 3. How it connects:
+ *    Every template pulls it in with get_footer(). It closes the cream card
+ *    that header.php opened. The menus and the "Footer" widget area are
+ *    registered in functions.php, and the email + hours come from my
+ *    Theme Contact Info page (inc/theme-contact-info.php).
  */
 
-// heading for footer menus.
+// The heading for each footer menu column.
 $footer_columns = [
     'footer-one'   => 'Explore',
-    'footer-two'   => 'Work',
+    'footer-two'   => 'Tools',
     'footer-three' => 'Connect',
 ];
+
+// Email from Theme Contact Info.
 $email = get_option('cms2_email', '');
+?>
 
-if (is_active_sidebar('footer-area')) : ?>
-        
-<!-- Footer widget area (Destination Quick Info): last block inside the card, directly above the footer -->
-
-<aside class="footer-widget-area" aria-label="Destination quick info">
-    <?php dynamic_sidebar('footer-area'); ?>
-</aside>
+    <!-- Footer widget area (Destination Quick Info). Last thing inside the card. -->
+    <?php if (is_active_sidebar('footer-area')) : ?>
+        <aside class="footer-widget-area" aria-label="Destination quick info">
+            <?php dynamic_sidebar('footer-area'); ?>
+        </aside>
     <?php endif; ?>
-</div>
+
+</div><!-- end of the cream card from header.php -->
 
 <footer class="site-footer">
     <div class="footer-inner">
+
+        <!-- 3 footer columns, each one is its own WordPress menu -->
         <div class="footer-columns">
             <?php foreach ($footer_columns as $location => $heading) : ?>
                 <section class="footer-column">
                     <h2><?php echo esc_html($heading); ?></h2>
+
                     <?php
                     wp_nav_menu([
                         'theme_location'       => $location,
@@ -43,16 +59,29 @@ if (is_active_sidebar('footer-area')) : ?>
         </div>
 
         <div class="footer-bottom">
-            <p class="site-credit">&copy; <?php echo esc_html(wp_date('Y')); ?> <?php bloginfo('name'); ?></p>
+            <p class="site-credit">
+                &copy; <?php echo esc_html(wp_date('Y')); ?> <?php bloginfo('name'); ?>
+            </p>
+
             <p class="site-contact">
                 <?php if ('' !== $email) : ?>
-                    <a href="mailto:<?php echo esc_attr(antispambot($email)); ?>"><i class="bi bi-envelope" aria-hidden="true"></i> <?php echo esc_html(antispambot($email)); ?></a>
+                    <a href="mailto:<?php echo esc_attr(antispambot($email)); ?>">
+                        <i class="bi bi-envelope" aria-hidden="true"></i>
+                        <?php echo esc_html(antispambot($email)); ?>
+                    </a>
                 <?php endif; ?>
-                <span><i class="bi bi-clock" aria-hidden="true"></i> <?php echo esc_html(cms2_hours_label()); ?></span>
+
+                <!-- Business hours, whatever I picked in the dropdown -->
+                <span>
+                    <i class="bi bi-clock" aria-hidden="true"></i>
+                    <?php echo esc_html(cms2_hours_label()); ?>
+                </span>
             </p>
         </div>
+
     </div>
 </footer>
+
 <?php wp_footer(); ?>
 </body>
 </html>

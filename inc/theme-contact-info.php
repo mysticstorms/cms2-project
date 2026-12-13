@@ -1,15 +1,30 @@
 <?php
 /**
- * 1. Template hierarchy role: Not a template. Adds the "Theme Contact Info" page under Settings in the WordPress admin.
- * 2. Why separate file: Admin-only code stays apart from front-end templates and from functions.php.
- * 3. How it connects: Required in functions.php. header.php reads the phone fields; footer.php reads the email and hours.
+ * inc/theme-contact-info.php
+ *
+ * 1. Role in the template hierarchy:
+ *    Not a template. It adds my "Theme Contact Info" page under
+ *    Settings in WP Admin.
+ *
+ * 2. Why it's its own file:
+ *    It's admin stuff only, so I kept it away from my front-end templates
+ *    and out of functions.php.
+ *
+ * 3. How it connects:
+ *    functions.php loads it. header.php reads the phone + checkbox, and
+ *    footer.php reads the email + business hours.
  */
 
+// Stop anyone from opening this file directly in the browser.
 if (!defined('ABSPATH')) {
-    exit; // Block direct access to this file.
+    exit;
 }
 
-// Allowed business-hours choices: stored value => label shown to visitors.
+
+/*
+ * Business hours options for the dropdown.
+ * Left side is what gets saved, right side is what people see.
+ */
 function cms2_hours_options() {
     return [
         'mon-fri'     => 'Mon–Fri',
@@ -18,30 +33,50 @@ function cms2_hours_options() {
     ];
 }
 
-// Return the label for the saved choice (used in footer.php).
+// Gives back the label for whatever hours option is saved. footer.php uses this.
 function cms2_hours_label() {
     $options = cms2_hours_options();
     $saved   = get_option('cms2_hours', 'mon-fri');
+
     return isset($options[$saved]) ? $options[$saved] : $options['mon-fri'];
 }
 
-// Sanitize callbacks: clean every value before it is saved.
+
+/*
+ * Cleaning the values before they get saved
+ */
+
+// An unchecked box doesn't get sent at all, so empty = 0 and anything else = 1.
 function cms2_sanitize_checkbox($value) {
-    return empty($value) ? 0 : 1; // An unchecked box is not submitted, so it arrives empty.
+    return empty($value) ? 0 : 1;
 }
 
+// Only allow one of my 3 hours options. Anything else goes back to Mon–Fri.
 function cms2_sanitize_hours($value) {
     return array_key_exists($value, cms2_hours_options()) ? $value : 'mon-fri';
 }
 
-// Add the page: Settings -> Theme Contact Info.
+
+/*
+ * Add the page: Settings > Theme Contact Info
+ */
 function cms2_contact_menu() {
-    add_options_page('Theme Contact Info', 'Theme Contact Info', 'manage_options', 'cms2-contact-info', 'cms2_contact_page');
+    add_options_page(
+        'Theme Contact Info',
+        'Theme Contact Info',
+        'manage_options',
+        'cms2-contact-info',
+        'cms2_contact_page'
+    );
 }
 add_action('admin_menu', 'cms2_contact_menu');
 
-// Register the four settings and their fields with the Settings API.
+
+/*
+ * Register the 4 settings and their fields
+ */
 function cms2_contact_settings() {
+
     register_setting('cms2_contact', 'cms2_phone',      ['sanitize_callback' => 'sanitize_text_field']);
     register_setting('cms2_contact', 'cms2_email',      ['sanitize_callback' => 'sanitize_email']);
     register_setting('cms2_contact', 'cms2_show_phone', ['sanitize_callback' => 'cms2_sanitize_checkbox']);
@@ -56,13 +91,23 @@ function cms2_contact_settings() {
 }
 add_action('admin_init', 'cms2_contact_settings');
 
-// Field renderers (one per field type: text, email, checkbox, select).
+
+/*
+ * The 4 fields (text, email, checkbox, dropdown)
+ */
+
 function cms2_field_phone() {
-    printf('<input type="text" id="cms2_phone" name="cms2_phone" value="%s" class="regular-text">', esc_attr(get_option('cms2_phone', '')));
+    printf(
+        '<input type="text" id="cms2_phone" name="cms2_phone" value="%s" class="regular-text">',
+        esc_attr(get_option('cms2_phone', ''))
+    );
 }
 
 function cms2_field_email() {
-    printf('<input type="email" id="cms2_email" name="cms2_email" value="%s" class="regular-text">', esc_attr(get_option('cms2_email', '')));
+    printf(
+        '<input type="email" id="cms2_email" name="cms2_email" value="%s" class="regular-text">',
+        esc_attr(get_option('cms2_email', ''))
+    );
 }
 
 function cms2_field_show_phone() {
@@ -74,21 +119,36 @@ function cms2_field_show_phone() {
 
 function cms2_field_hours() {
     $current = get_option('cms2_hours', 'mon-fri');
+
     echo '<select id="cms2_hours" name="cms2_hours">';
+
     foreach (cms2_hours_options() as $value => $label) {
-        printf('<option value="%s" %s>%s</option>', esc_attr($value), selected($current, $value, false), esc_html($label));
+        printf(
+            '<option value="%s" %s>%s</option>',
+            esc_attr($value),
+            selected($current, $value, false),
+            esc_html($label)
+        );
     }
+
     echo '</select>';
 }
 
-// The page itself: settings_fields() adds the nonce and group, do_settings_sections() prints the fields.
+
+/*
+ * The actual settings page.
+ * settings_fields() adds the security nonce, do_settings_sections() prints my 4 fields.
+ */
 function cms2_contact_page() {
+
+    // Only admins can see this page.
     if (!current_user_can('manage_options')) {
         return;
     }
     ?>
     <div class="wrap">
         <h1><?php echo esc_html(get_admin_page_title()); ?></h1>
+
         <form action="options.php" method="post">
             <?php
             settings_fields('cms2_contact');
