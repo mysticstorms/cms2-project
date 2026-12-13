@@ -91,7 +91,9 @@ $projects = [
                             </div>
                             </article>
                         </div>
-                    <?php endforeach; ?>
+                    <?php 
+                endforeach; 
+                ?>
                 </div>
             </section>
         </div>
